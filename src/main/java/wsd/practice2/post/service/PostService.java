@@ -51,7 +51,7 @@ public class PostService {
         }
 
         Post post = postRepository.findById(postId)
-                .orElseThrow(() -> new CustomException(ErrorCode.NOT_FOUND_POST));
+                .orElseThrow(() -> new CustomException(ErrorCode.NOT_FOUND_POST, "postId=" + postId));
 
         Comment comment = new Comment(
                 request.content(),
@@ -80,7 +80,7 @@ public class PostService {
         }
 
         Post post = postRepository.findById(postId)
-                .orElseThrow(() -> new CustomException(ErrorCode.NOT_FOUND_POST));
+                .orElseThrow(() -> new CustomException(ErrorCode.NOT_FOUND_POST, "postId=" + postId));
 
         if (!post.getUsername().equals(request.username())) {
             throw new CustomException(ErrorCode.INVALID_USERNAME_OR_PASSWORD);
@@ -101,7 +101,7 @@ public class PostService {
         }
 
         Comment comment = commentRepository.findById(commentId)
-                .orElseThrow(() -> new CustomException(ErrorCode.NOT_FOUND_COMMENT));
+                .orElseThrow(() -> new CustomException(ErrorCode.NOT_FOUND_COMMENT, "commentId=" + commentId));
 
         if (!comment.getUsername().equals(request.username())) {
             throw new CustomException(ErrorCode.INVALID_USERNAME_OR_PASSWORD);
@@ -118,7 +118,7 @@ public class PostService {
 
     public void deletePost(DeleteRequest request, Long postId) {
         Post post = postRepository.findById(postId)
-                .orElseThrow(() -> new CustomException(ErrorCode.NOT_FOUND_POST));
+                .orElseThrow(() -> new CustomException(ErrorCode.NOT_FOUND_POST, "postId=" + postId));
 
         if (!post.getUsername().equals(request.username())) {
             throw new CustomException(ErrorCode.INVALID_USERNAME_OR_PASSWORD);
@@ -133,7 +133,7 @@ public class PostService {
 
     public void deleteComment(DeleteRequest request, Long commentId) {
         Comment comment = commentRepository.findById(commentId)
-                .orElseThrow(() -> new CustomException(ErrorCode.NOT_FOUND_COMMENT));
+                .orElseThrow(() -> new CustomException(ErrorCode.NOT_FOUND_COMMENT, "commentId=" + commentId));
 
         if (!comment.getUsername().equals(request.username())) {
             throw new CustomException(ErrorCode.INVALID_USERNAME_OR_PASSWORD);

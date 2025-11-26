@@ -17,7 +17,7 @@ import wsd.practice2.post.request.CommentRequest;
 @Entity
 @Getter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
-@Table(name = "posts")
+@Table(name = "comments")
 public class Comment {
 
     @Id
