@@ -157,9 +157,3 @@ curl -i -X POST http://localhost:8080/api/posts/10 \
   -H "Content-Type: application/json" \
   -d '{ "username":"bob", "password":"pass" }'
 ```
-
-## 8) Notes / 리팩터링 권장 사항
-- REST 관례에 맞게 삭제 API를 `DELETE /api/posts/{postId}`, `DELETE /api/comments/{commentId}` 형태로 분리 권장
-- 현재 `PUT /api/posts/{commentId}`와 `POST /api/posts/{commentId}` 등 경로 충돌 가능성이 있어 `/api/comments/{id}` 또는 `/api/posts/{postId}/comments/{commentId}`로 분리 추천
-- 표준 에러(5xx)에 대해서도 `@ExceptionHandler(Exception.class)`를 추가해 `ApiResponse`로 통일하는 개선 여지 있음
-- 엔티티 `@Table` 이름 충돌 여부 확인 필요(Comment가 `posts`를 사용 중)
