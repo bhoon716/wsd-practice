@@ -7,6 +7,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.concurrent.TimeUnit;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.HttpStatusCode;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
@@ -29,8 +30,11 @@ public class HttpLoggingFilter extends OncePerRequestFilter {
             String uri = request.getRequestURI()
                     + (request.getQueryString() != null ? "?" + request.getQueryString() : "");
             int status = response.getStatus();
-
-            log.info("[HTTP] {} {} -> res={}, tookMs={}ms", request.getMethod(), uri, status, tookMs);
+            if (HttpStatusCode.valueOf(status).isError()) {
+                log.error("[HTTP] {} {} -> res={}, tookMs={}ms", request.getMethod(), uri, status, tookMs);
+            } else {
+                log.info("[HTTP] {} {} -> res={}, tookMs={}ms", request.getMethod(), uri, status, tookMs);
+            }
         }
     }
 }
